@@ -2,23 +2,22 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // Llamamos a todos los seeders que queramos ejecutar
+        $this->call([
+            CategoriaSeeder::class,
+            // Aquí puedes agregar otros seeders más adelante
+            // Ejemplo: InstitucionSeeder::class,
+        ]);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        echo "🌱 Base de datos sembrada correctamente.\n";
     }
 }

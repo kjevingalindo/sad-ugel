@@ -6,17 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::create('instituciones', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->string('codigo_modular')->unique();
+            $table->string('nombre')->unique();
+            $table->string('codigo_modular', 7)->unique();
+            $table->string('direccion')->nullable();
+            $table->string('director')->nullable();
             $table->string('nivel');
             $table->string('distrito');
             $table->string('provincia');
@@ -25,13 +22,8 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
-        Schema::dropIfExists('institucions');
+        Schema::dropIfExists('instituciones');
     }
 };

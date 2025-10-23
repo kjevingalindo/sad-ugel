@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('docentes', function (Blueprint $table) {
             $table->id();
-            $table->string('dni')->unique();
+            $table->string('dni',8)->unique();
             $table->string('nombre');
             $table->string('apellido');
+            $table->string('email')->nullable();
             $table->string('telefono')->nullable();
-            $table->string('correo')->nullable();
             $table->foreignId('institucion_id')->constrained('instituciones')->onDelete('cascade');
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
             $table->timestamps();
